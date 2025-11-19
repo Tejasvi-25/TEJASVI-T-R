@@ -3,12 +3,12 @@ import time
 
 start = time.time()
 
-aai.settings.api_key = "your api key here" # use your api key
+aai.settings.api_key = "use your api key" # use your api key
 
 transcriber = aai.Transcriber()
 
 config = aai.TranscriptionConfig(speaker_labels=True)
-audio=r"path of audio file" #use the path of audio file in your file manager
+audio=r"your file path"#use the path of audio file in your file manager
 result = transcriber.transcribe(audio, config)
 
 
@@ -24,10 +24,16 @@ for utterance in result.utterances:
     chat_history[spk].append(text)
 
 # Print conversation history
-for speaker, messages in chat_history.items():
-    print(f"\n{speaker}:")
-    for msg in messages:
-        print(" -", msg)
+filename = "full_transcript.txt"
+with open(filename, "w", encoding="utf-8") as f:
+    for speaker, messages in chat_history.items():
+        f.write(f"--- {speaker} ---\n")
+        for msg in messages:
+            f.write(msg + "\n")
+        f.write("\n")  # blank line between speakers
+
+# Display the content of the file
+print("File created successfully")
 
 end = time.time()
 time_taken_ms = (end - start)
